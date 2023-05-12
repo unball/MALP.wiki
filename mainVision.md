@@ -11,21 +11,22 @@
 ```
 mainContours,_ = cv2.findContours(component_mask, cv2.RETR_TREE, cv2.mainContours = [countor for countor in mainContours if 
 ```
-findCountors: first one is source image, second is contour retrieval mode, third is contour approximation method
-
+findCountors: imagem-font, modo de obterção do contorno, método de aproximação do contorno
 
 ```
-cv2.contourArea(countor)>=self.__model.min_external_area_contour]
+mainContours = [countor for countor in mainContours if cv2.contourArea(countor)>=self.__model.min_external_area_contour]
+```
+garante que a área formada sobre esse contorno tem um valor mínimo para ser considerado
+```
 countMainContours = len(mainContours)
-    
-    # Contorno pequeno
-    if countMainContours == 0:
-      return None
+if countMainContours == 0:
+    return None
       
-    mainContour = max(mainContours, key=cv2.contourArea)
-    
-    # Encontra o menor retângulo que se inscreve no contorno
-    rectangle = cv2.minAreaRect(mainContour)
+mainContour = max(mainContours, key=cv2.contourArea) 
+rectangle = cv2.minAreaRect(mainContour)
+```
+retorna se a área for inferior à área mínima
+```
     
     # Calcula a posição e ângulo parcial da camisa com base no retângulo
     center = rectangle[0]
